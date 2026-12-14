@@ -35,7 +35,7 @@ The former interactive endpoint at `ai.igor-ya.ru` currently displays a demo-una
 
 ## Author and related work
 
-Created and maintained by [Igor Yakushev](https://igor-ya.ru/). Related writing: [On-prem voice agents](https://igor-ya.ru/posts/on-prem-voice-agents/) (Russian).
+Created and maintained by [Igor Yakushev](https://igor-ya.com/about/). In his [turn detection experiment](https://igor-ya.com/posts/on-prem-voice-agents/), Rula waited 896 ms longer when he replaced three periods with one ellipsis after the Russian equivalent of “because.”
 
 [Rokid Physical AI](https://ykshv.github.io/rokid-physical-ai/) is another project by the same author: a voice-and-camera interface connecting smart glasses to robot arms.
 

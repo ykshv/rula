@@ -5,7 +5,8 @@ type: software
 authors:
   - family-names: Yakushev
     given-names: Igor
-    website: https://igor-ya.ru/
+    website: https://igor-ya.com/about/
+    orcid: https://orcid.org/0009-0003-2713-3532
 repository-code: https://github.com/ykshv/rula
 url: https://ykshv.github.io/rula/
 license: MIT

@@ -7,7 +7,8 @@ from xml.etree import ElementTree
 
 import yaml
 
-AUTHOR = "https://igor-ya.ru/"
+AUTHOR_SITES = {"en": "https://igor-ya.com/", "ru": "https://igor-ya.ru/"}
+ARTICLE = "posts/on-prem-voice-agents/"
 
 
 class Document(HTMLParser):
@@ -20,12 +21,14 @@ class Document(HTMLParser):
         self.structured: list[str] = []
         self.in_title = False
         self.in_json = False
-        self.content_languages: set[str] = set()
+        self.language = ""
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        if tag == "meta":
+        if tag == "html":
+            self.language = values.get("lang", "")
+        elif tag == "meta":
             self.meta[values.get("name", values.get("property", ""))] = values.get("content", "")
         elif tag == "link":
             self.links.append(values)
@@ -36,8 +39,6 @@ class Document(HTMLParser):
         elif tag == "script" and values.get("type") == "application/ld+json":
             self.in_json = True
             self.structured.append("")
-        if tag == "div" and "lang" in values:
-            self.content_languages.add(values["lang"])
 
     def handle_endtag(self, tag):
         if tag == "title":
@@ -69,6 +70,12 @@ def main() -> None:
     base, name = config["site_url"], config["site_name"]
     site = Path(config.get("site_dir", "site"))
     docs = Path(config.get("docs_dir", "docs"))
+    assert not (site / "overrides" / "main.html").exists(), "Raw theme template in public site"
+    readme = Path("README.md").read_text(encoding="utf-8")
+    citation = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8"))
+    assert citation["authors"][0]["website"] == AUTHOR_SITES["en"] + "about/"
+    for path in ("about/", ARTICLE):
+        assert f'({AUTHOR_SITES["en"]}{path})' in readme, f"Missing English README link: {path}"
     expected_urls, titles, descriptions = set(), set(), set()
     for filename in navigation_files(config["nav"]):
         source = (docs / filename).read_text(encoding="utf-8")
@@ -97,16 +104,22 @@ def main() -> None:
         )
         assert document.meta.get("og:title"), f"Missing social title: {filename}"
         assert document.meta.get("twitter:card") == "summary", f"Missing social card: {filename}"
-        assert AUTHOR in document.anchors, f"Missing visible author link: {filename}"
-        assert ("ru" if page == "ru/" else "en") in document.content_languages
+        language = "ru" if page == "ru/" else "en"
+        author_site = AUTHOR_SITES[language]
+        assert document.language == language, f"Wrong HTML language: {filename}"
+        assert author_site + "about/" in document.anchors, f"Missing author link: {filename}"
+        if page in {"", "ru/", "verification/"}:
+            assert author_site + ARTICLE in {url.partition("#")[0] for url in document.anchors}, (
+                f"Missing localized article: {filename}"
+            )
         if not page:
             data = [json.loads(item) for item in document.structured]
             software = next(item for item in data if item.get("@type") == "SoftwareSourceCode")
             assert software["name"] == name and software["url"] == base
             assert software["codeRepository"] == config["repo_url"]
             assert software["license"] == config["repo_url"] + "/blob/main/LICENSE"
-            assert software["author"]["@id"] == AUTHOR + "#person"
-            assert software["author"]["url"] == AUTHOR
+            assert software["author"]["@id"] == author_site + "#person"
+            assert software["author"]["url"] == author_site + "about/"
         expected_urls.add(expected)
     tree = ElementTree.parse(site / "sitemap.xml")
     urls = [node.text for node in tree.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]

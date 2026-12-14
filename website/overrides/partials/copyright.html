@@ -1,0 +1,15 @@
+{% set ru = lang.t('language') == 'ru' %}
+<div class="md-copyright">
+  <div class="md-copyright__highlight">
+    {% if ru %}
+      Автор — <a href="https://igor-ya.ru/about/">Игорь Якушев</a>
+    {% else %}
+      Created by <a href="https://igor-ya.com/about/">{{ config.site_author }}</a>
+    {% endif %}
+    · {{ config.copyright }}
+  </div>
+  {% if config.extra.generator != false %}
+    {{ "Сайт создан с помощью" if ru else "Made with" }}
+    <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>
+  {% endif %}
+</div>

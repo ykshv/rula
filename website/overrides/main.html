@@ -30,17 +30,12 @@
   "programmingLanguage": config.extra.project_languages,
   "author": {
     "@type": "Person",
-    "@id": "https://igor-ya.ru/#person",
-    "name": "Igor Yakushev",
-    "url": "https://igor-ya.ru/",
+    "@id": "https://igor-ya.com/#person",
+    "name": config.site_author,
+    "url": "https://igor-ya.com/about/",
     "sameAs": ["https://github.com/ykshv"]
   }
 } | tojson | safe }}
 </script>
 {% endif %}
-{% endblock %}
-{% block content %}
-<div lang="{% if page.canonical_url == config.site_url ~ 'ru/' %}ru{% else %}en{% endif %}">
-{{ super() }}
-</div>
 {% endblock %}

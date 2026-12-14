@@ -44,7 +44,7 @@ Follow the [setup guide](https://ykshv.github.io/rula/quickstart/) for the GPU h
 
 ## Author and related work
 
-Created and maintained by [Igor Yakushev](https://igor-ya.ru/). Read the architecture article [On-prem voice agents](https://igor-ya.ru/posts/on-prem-voice-agents/) (Russian).
+Created and maintained by [Igor Yakushev](https://igor-ya.com/about/). You can [test how Rula decides when you’ve finished speaking](https://igor-ya.com/posts/on-prem-voice-agents/) with Python and no GPU.
 
 Related project: [Rokid Physical AI](https://github.com/ykshv/rokid-physical-ai) uses smart glasses as a voice-and-camera interface for robot arms.
 

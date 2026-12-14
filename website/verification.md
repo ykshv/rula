@@ -19,6 +19,8 @@ Local evidence path:
 - `scripts/evals/e2e_probe.py` measures first audio, barge-in, speculative hit rate, and data-channel envelopes.
 - `voice_smoke.py`, `gpu_smoke.py`, `latency_report.py`, `soak_test.py`, and `legal_gate.py` define release evidence.
 
+Count timeouts separately when reporting first-audio latency. In [one local run of 120 requests](https://igor-ya.com/posts/on-prem-voice-agents/#how-long-until-you-hear-a-voice), the probe measured 119 replies and recorded one timeout. Only those 119 replies contributed to p50 and p95.
+
 ## Quality Targets
 | Gate | Target |
 |---|---|

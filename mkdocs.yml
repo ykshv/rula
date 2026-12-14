@@ -5,7 +5,9 @@ site_author: Igor Yakushev
 repo_url: https://github.com/ykshv/rula
 repo_name: ykshv/rula
 docs_dir: website
-copyright: 'Created by <a href="https://igor-ya.ru/">Igor Yakushev</a> · MIT'
+exclude_docs: |
+  overrides/
+copyright: MIT
 theme:
   name: material
   custom_dir: website/overrides

@@ -23,7 +23,7 @@ The Pages workflow checks pull requests and deploys the `main` branch. The publi
 
 Use `https://ykshv.github.io/rula/` as the canonical project website and `https://ykshv.github.io/rula/sitemap.xml` as its sitemap. Keep the GitHub About URL consistent. The interactive runtime endpoint is separate and can be unavailable without taking documentation offline.
 
-Keep author links visible and useful. The homepage's `SoftwareSourceCode` data identifies the repository and the same author entity as the personal site, `https://igor-ya.ru/#person`. Structured data must match visible content; do not add invented reviews, results or an article that does not exist.
+Link to the author's English profile and articles on `igor-ya.com` and their Russian versions on `igor-ya.ru`. Set `lang: ru` in the Russian page's front matter to select the matching interface and footer. The homepage's `SoftwareSourceCode` data uses the English site's author ID, `https://igor-ya.com/#person`, and profile URL, `https://igor-ya.com/about/`. Keep structured data consistent with visible content.
 
 The project lives under a GitHub Pages path. Crawler policy belongs to the origin's `/robots.txt`, not `/rula/robots.txt`; a file inside the project path cannot override origin policy. A missing origin robots file does not itself block indexing. Keep canonical pages free of `noindex` and accessible without JavaScript or authentication.
 
